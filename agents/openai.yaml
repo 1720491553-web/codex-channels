@@ -1,0 +1,4 @@
+interface:
+  display_name: "Codex 手选渠道"
+  short_description: "在模型列表按渠道手动选择模型，同步渠道上架和下架信息"
+  default_prompt: "用 $codex-channels 查看各渠道列出的模型和最近同步状态。"
