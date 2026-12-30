@@ -1,0 +1,27 @@
+# Local Codex data and credentials
+.codex/
+.local/
+channel-router/
+.env
+.env.*
+*.toml
+*.json
+*.jsonl
+*.log
+*.bak
+*.key
+*.pem
+*.pfx
+*.sqlite*
+*.db
+*.db-*
+
+# Python and build artifacts
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+dist/
+*.zip
+.DS_Store
+Thumbs.db
