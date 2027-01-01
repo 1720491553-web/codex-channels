@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "codex-native-core"
+version = "4.0.0"
+description = "Codex 渠道管理原生桌面程序与共享核心"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{name = "1720491553-web"}]
+dependencies = ["PySide6-Essentials>=6.8,<7", "keyring>=25,<26", "tomlkit>=0.13,<1", "platformdirs>=4,<5", "qrcode>=8,<9", "pillow>=11,<14"]
+
+[project.scripts]
+codex-channels-desktop = "codex_desktop.app:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+codex_desktop = ["assets/*"]
