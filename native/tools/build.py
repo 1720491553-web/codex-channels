@@ -4,16 +4,31 @@ import importlib.util
 import os
 from pathlib import Path
 import shutil
+import ssl
 import subprocess
 import sys
 import tempfile
 import zipfile
 
 NAMES={'channels':'Codex 渠道管理','remote':'Codex 远程','workbench':'Codex 工作台'}
+REJECTED_CA='codex-rejected-cas.pem'
 
 
 def run(*args, **kwargs):
     subprocess.run([str(x) for x in args], check=True, **kwargs)
+
+
+def ssl_data_args(ssl_file=None):
+    """Bundle the extra CA file required by custom Python builds such as Codex runtime."""
+    source=Path(ssl_file or ssl.__file__).resolve()
+    if not source.is_file():
+        return []
+    if REJECTED_CA not in source.read_text(encoding='utf8',errors='ignore'):
+        return []
+    extra=source.with_name(REJECTED_CA)
+    if not extra.is_file():
+        raise SystemExit(f'当前 Python 的 ssl.py 引用了 {REJECTED_CA}，但该文件缺失，已停止打包以免生成无法联网的程序')
+    return ['--add-data',str(extra)+os.pathsep+'.']
 
 
 def main():
@@ -82,6 +97,7 @@ def main():
                 notice_file=Path(pkg.locate_file(f))
                 if notice_file.is_file():shutil.copyfile(notice_file,bundle/(package+'-'+f.name+'.txt'))
     command+=['--add-data',str(bundle)+os.pathsep+'distribution-licenses']
+    command+=ssl_data_args()
     icon=assets/'app.ico'
     if icon.exists() and sys.platform=='win32':command+=['--icon',str(icon)]
     command.append(str(entry.resolve()))

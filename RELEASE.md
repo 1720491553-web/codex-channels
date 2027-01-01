@@ -4,6 +4,12 @@
 
 ![渠道管理的离线演示](https://raw.githubusercontent.com/1720491553-web/codex-channels/main/channels.png)
 
+## 本次修复
+
+- 修复使用 Codex 内置等定制 Python 打包时，Python 的 `ssl.py` 会额外加载 `codex-rejected-cas.pem`，但安装包没有携带该文件，导致模型同步在建立 HTTPS 连接前就抛出 `FileNotFoundError`，界面误报为“连接失败或凭据不可用”。
+- 构建脚本现在会自动把当前 Python 所需的 `codex-rejected-cas.pem` 一并打包；若检测到 `ssl.py` 引用了它但文件缺失，会在打包阶段直接报错，避免再产出无法联网的安装包。
+- 同步失败提示补充了证书文件缺失的明确说明。
+
 ## 快速开始
 
 1. 准备可用的官方 Codex CLI。在「添加渠道」填写 HTTPS Base URL 和 API Key，刷新模型或手工补充模型标识。

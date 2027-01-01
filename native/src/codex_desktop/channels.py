@@ -29,14 +29,19 @@ class Job(QRunnable):
         self.action, self.signal = action, JobResult()
         self.signal.completed.connect(callback,Qt.QueuedConnection)
 
+    @staticmethod
+    def reason(exc):
+        if isinstance(exc,FileNotFoundError) and "codex-rejected-cas.pem" in str(exc):
+            return "应用证书文件缺失，请重新安装或更新"
+        return ("连接超时" if isinstance(exc,TimeoutError) else
+            str(exc) if isinstance(exc, RuntimeError) or type(exc) is ValueError else
+            "响应格式错误" if isinstance(exc,ValueError) else "连接失败或凭据不可用")
+
     def run(self):
         try:
             self.signal.completed.emit(self.action(),None)
         except Exception as exc:
-            reason = "连接超时" if isinstance(exc,TimeoutError) else (
-                str(exc) if isinstance(exc, RuntimeError) or type(exc) is ValueError else
-                "响应格式错误" if isinstance(exc,ValueError) else "连接失败或凭据不可用")
-            self.signal.completed.emit(None,reason)
+            self.signal.completed.emit(None,self.reason(exc))
 
 
 class ChannelEditor(Editor):
