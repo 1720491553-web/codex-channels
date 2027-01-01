@@ -4,8 +4,8 @@
 channel-router/
 .env
 .env.*
-*.toml
-*.json
+config.toml
+state.json
 *.jsonl
 *.log
 *.bak
@@ -25,3 +25,6 @@ dist/
 *.zip
 .DS_Store
 Thumbs.db
+native/build/
+native/*.egg-info/
+native/src/*.egg-info/
