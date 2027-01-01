@@ -1,0 +1,21 @@
+Codex 渠道管理
+Copyright (c) 2026 1720491553-web
+
+本仓库 LICENSE 原文为 MIT，予以完整保留。
+Codex 远程模块及其衍生部分适用该仓库的 MIT + NO CLAUDE (MITNC-1.0)，聚合分发必须同时附带其完整许可。
+本项目未将 MIT 原文改写为其他许可。历史 MIT 授权不受后续声明影响。
+
+Python: Python Software Foundation License. https://docs.python.org/3/license.html
+Qt / PySide6 / Shiboken: LGPL-3.0 / GPL-3.0 / commercial, as supplied by Qt for Python.
+This distribution dynamically loads the original Qt libraries. Users may replace compatible libraries and reverse engineer modifications for debugging as permitted by LGPL.
+Qt sources and corresponding version: https://code.qt.io/pyside/pyside-setup.git
+Qt libraries sources: https://code.qt.io/qt/qtbase.git
+Qt license texts are shipped in codex_desktop/assets in the application runtime.
+keyring: MIT. https://github.com/jaraco/keyring
+tomlkit: MIT. https://github.com/python-poetry/tomlkit
+platformdirs: MIT. https://github.com/tox-dev/platformdirs
+qrcode: BSD. https://github.com/lincolnloop/python-qrcode
+Pillow: MIT-CMU. https://github.com/python-pillow/Pillow
+PyInstaller bootloader: GPL-2.0-or-later with the bootloader exception. https://pyinstaller.org/en/stable/license.html
+
+不捆绑 Codex 官方可执行文件。Codex CLI 由用户自行安装。
